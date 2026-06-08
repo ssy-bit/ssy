@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動任務 - 成果回饋 | 埤塘資料庫</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 5px rgba(58, 134, 200, 0.3);
+        }
+        .submit-success-box {
+            background: #fff;
+            border: 2px dashed var(--primary-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 8px;
+            display: none;
+        }
+        .submit-success-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <h1>埤塘資料庫</h1>
+            <p>紀錄水圳、生態與在地故事的空間</p>
+        </div>
+    </header>
+    
+    <nav class="site-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html">關於</a></li>
+            <li><a href="index.html#map-section">地圖</a></li>
+            <li class="has-submenu">
+                <a href="#">歷史與文化</a>
+                <ul class="submenu">
+                    <li><a href="ori.html">起源故事</a></li>
+                    <li><a href="local.html">周邊生活</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">生態調查</a>
+                <ul class="submenu">
+                    <li><a href="plant.html">植物</a></li>
+                    <li><a href="animal.html">動物與鳥類</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">昆蟲與水質</a>
+                <ul class="submenu">
+                    <li><a href="insect.html">昆蟲</a></li>
+                    <li><a href="water.html">水質</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">地景與水利</a>
+                <ul class="submenu">
+                    <li><a href="system.html">給水系統</a></li>
+                    <li><a href="structure.html">關鍵構造</a></li>
+                    <li><a href="logic.html">分水邏輯</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">變遷與現狀</a>
+                <ul class="submenu">
+                    <li><a href="change.html">環境變遷</a></li>
+                    <li><a href="transform.html">空間轉型</a></li>
+                    <li><a href="value.html">現代價值</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">互動任務</a>
+                <ul class="submenu">
+                    <li><a href="quiz.html">線上測驗</a></li>
+                    <li><a href="feedback.html">成果回饋</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html">首頁</a> > <a href="#">互動任務</a> > <span>成果回饋</span>
+        </div>
+
+        <article class="culture-article">
+            <header class="article-header">
+                <h2>學習成果回饋與心得分享</h2>
+                <div class="article-meta">分類：互動任務 | 調查心得反思與資料提交</div>
+            </header>
+
+            <section class="article-section" style="border: none;">
+                <p style="text-indent: 0; margin-bottom: 20px;">完成本次龍潭甘家堡埤塘資料庫的探索後，請寫下你的心得或觀測發現，這對後續的生態保育研究非常有價值！</p>
+                
+                <div style="background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                    <div class="form-group">
+                        <label for="userName">探險家姓名 / 隊名</label>
+                        <input type="text" id="userName" class="form-control" placeholder="請輸入你的名字或暱稱">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userRating">本次探索資料庫的收穫滿意度</label>
+                        <select id="userRating" class="form-control">
+                            <option value="⭐⭐⭐⭐⭐ 非常豐富，學到很多埤塘知識">⭐⭐⭐⭐⭐ 非常豐富，學到很多埤塘知識</option>
+                            <option value="⭐⭐⭐⭐ 收穫良多，對生態與歷史更了解">⭐⭐⭐⭐ 收穫良多，對生態與歷史更了解</option>
+                            <option value="⭐⭐⭐ 普通，內容還可以">⭐⭐⭐ 普通，內容還可以</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userThoughts">你的觀測心得或想對生態守護者說的話</label>
+                        <textarea id="userThoughts" class="form-control" rows="5" placeholder="例如：我覺得臺灣萍蓬草的復育好不容易，大家應該更重視環境保護..."></textarea>
+                    </div>
+
+                    <button class="quiz-btn" style="margin: 10px 0 0 0;" onclick="submitFeedback()">送出心得與成果！</button>
+                </div>
+
+                <div class="submit-success-box" id="successBox">
+                    <h4>📢 成果提交成功！</h4>
+                    <p><strong>感謝 <span id="display-name" style="color:var(--accent-color);"></span> 的熱心回饋！</strong></p>
+                    <p style="text-indent: 0; margin: 8px 0;"><strong>探索評價：</strong><span id="display-rating"></span></p>
+                    <p style="text-indent: 0; margin: 8px 0; background: #f8f9fa; padding: 10px; border-left: 3px solid var(--primary-color);">
+                        <strong>心得內容：</strong><br><span id="display-thoughts"></span>
+                    </p>
+                    <p style="text-indent: 0; font-size: 0.9rem; color: #666; margin-top: 10px;">（提示：這是一個人工模擬互動功能，你的數據目前已安全保存在本地瀏覽器畫面上。）</p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 埤塘資料庫系統. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function submitFeedback() {
+            let name = document.getElementById('userName').value.trim();
+            let rating = document.getElementById('userRating').value;
+            let thoughts = document.getElementById('userThoughts').value.trim();
+
+            if(!name || !thoughts) {
+                alert('請填寫姓名與心得內容後再送出喔！');
+                return;
+            }
+
+            // 填入顯示區
+            document.getElementById('display-name').innerText = name;
+            document.getElementById('display-rating').innerText = rating;
+            document.getElementById('display-thoughts').innerText = thoughts;
+
+            // 顯示成功區塊
+            let box = document.getElementById('successBox');
+            box.style.display = 'block';
+            
+            alert('🎉 心得提交成功！感謝您的分享！');
+            box.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

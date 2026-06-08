@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動任務 - 生態知識王 | 埤塘資料庫</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對互動任務微調的專屬樣式，直接寫在網頁內方便管理 */
+        .quiz-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .quiz-question {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        .quiz-options label {
+            display: block;
+            padding: 10px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quiz-options label:hover {
+            background: #e9ecef;
+        }
+        .quiz-options input {
+            margin-right: 10px;
+        }
+        .quiz-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            margin: 20px auto;
+        }
+        .quiz-btn:hover {
+            background: #1e422f;
+        }
+        .result-box {
+            background: #e8f4fd;
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .correct { background: #d4edda !important; color: #155724; font-weight: bold; }
+        .wrong { background: #f8d7da !important; color: #721c24; }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <h1>埤塘資料庫</h1>
+            <p>紀錄水圳、生態與在地故事的空間</p>
+        </div>
+    </header>
+    
+    <nav class="site-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html">關於</a></li>
+            <li><a href="index.html#map-section">地圖</a></li>
+            <li class="has-submenu">
+                <a href="#">歷史與文化</a>
+                <ul class="submenu">
+                    <li><a href="ori.html">起源故事</a></li>
+                    <li><a href="local.html">周邊生活</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">生態調查</a>
+                <ul class="submenu">
+                    <li><a href="plant.html">植物</a></li>
+                    <li><a href="animal.html">動物與鳥類</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">昆蟲與水質</a>
+                <ul class="submenu">
+                    <li><a href="insect.html">昆蟲</a></li>
+                    <li><a href="water.html">水質</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">地景與水利</a>
+                <ul class="submenu">
+                    <li><a href="system.html">給水系統</a></li>
+                    <li><a href="structure.html">關鍵構造</a></li>
+                    <li><a href="logic.html">分水邏輯</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">變遷與現狀</a>
+                <ul class="submenu">
+                    <li><a href="change.html">環境變遷</a></li>
+                    <li><a href="transform.html">空間轉型</a></li>
+                    <li><a href="value.html">現代價值</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">互動任務</a>
+                <ul class="submenu">
+                    <li><a href="quiz.html">線上測驗</a></li>
+                    <li><a href="feedback.html">成果回饋</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html">首頁</a> > <a href="#">互動任務</a> > <span>線上測驗</span>
+        </div>
+
+        <article class="culture-article">
+            <header class="article-header">
+                <h2>埤塘生態知識王：等你來挑戰！</h2>
+                <div class="article-meta">分類：互動任務 | 埤塘文化與生態線上問答</div>
+            </header>
+
+            <p style="margin-bottom: 20px; text-indent: 0; text-align: center; color: #666;">詳細閱讀資料庫各分頁後，來測試看看你是不是埤塘達人吧！</p>
+
+            <div class="quiz-card" id="q1-card">
+                <div class="quiz-question">Q1. 甘家堡生態園區復育了哪一種瀕危的「國寶級水生植物」？</div>
+                <div class="quiz-options">
+                    <label id="q1a"><input type="radio" name="q1" value="A"> A) 布袋蓮</label>
+                    <label id="q1b" class="ans"><input type="radio" name="q1" value="B"> B) 臺灣萍蓬草 (正確答案)</label>
+                    <label id="q1c"><input type="radio" name="q1" value="C"> C) 大安水蓑衣</label>
+                </div>
+            </div>
+
+            <div class="quiz-card" id="q2-card">
+                <div class="quiz-question">Q2. 關於傳統客家埤塘控制放水的地下涵管與閘門構造，地方常稱為什麼？</div>
+                <div class="quiz-options">
+                    <label id="q2a" class="ans"><input type="radio" name="q2" value="A"> A) 礱透 / 溜透 (正確答案)</label>
+                    <label id="q2b"><input type="radio" name="q2" value="B"> B) 牛踏層</label>
+                    <label id="q2c"><input type="radio" name="q2" value="C"> C) 水尾溢洪道</label>
+                </div>
+            </div>
+
+            <div class="quiz-card" id="q3-card">
+                <div class="quiz-question">Q3. 首頁中提到哪一種水鳥因為「長相討喜、擁有鮮紅色的額板」而成為埤塘的亮點？</div>
+                <div class="quiz-options">
+                    <label id="q3a"><input type="radio" name="q3" value="A"> A) 夜鷺</label>
+                    <label id="q3b"><input type="radio" name="q3" value="B"> B) 小鸊鷉</label>
+                    <label id="q3c" class="ans"><input type="radio" name="q3" value="C"> C) 紅冠水雞 (正確答案)</label>
+                </div>
+            </div>
+
+            <button class="quiz-btn" onclick="checkQuiz()">提交答案，計算分數！</button>
+
+            <div class="result-box" id="result-box"></div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 埤塘資料庫系統. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function checkQuiz() {
+            let score = 0;
+            // 清除上次的顏色
+            document.querySelectorAll('.quiz-options label').forEach(el => el.classList.remove('correct', 'wrong'));
+
+            // 檢查 Q1
+            let q1 = document.querySelector('input[name="q1"]:checked');
+            if(q1) {
+                if(q1.value === 'B') { score += 33; document.getElementById('q1b').classList.add('correct'); }
+                else { document.getElementById('q1'+q1.value.toLowerCase()).classList.add('wrong'); document.getElementById('q1b').classList.add('correct'); }
+            }
+
+            // 檢查 Q2
+            let q2 = document.querySelector('input[name="q2"]:checked');
+            if(q2) {
+                if(q2.value === 'A') { score += 33; document.getElementById('q2a').classList.add('correct'); }
+                else { document.getElementById('q2'+q2.value.toLowerCase()).classList.add('wrong'); document.getElementById('q2a').classList.add('correct'); }
+            }
+
+            // 檢查 Q3
+            let q3 = document.querySelector('input[name="q3"]:checked');
+            if(q3) {
+                if(q3.value === 'C') { score += 34; document.getElementById('q3c').classList.add('correct'); }
+                else { document.getElementById('q3'+q3.value.toLowerCase()).classList.add('wrong'); document.getElementById('q3c').classList.add('correct'); }
+            }
+
+            // 顯示結果
+            let resBox = document.getElementById('result-box');
+            resBox.style.display = 'block';
+            if(score === 100) {
+                resBox.innerHTML = `🎉 恭喜你獲得 ${score} 分滿分！你已經是埤塘生態大師了！`;
+                resBox.style.borderColor = '#2c5e43';
+                resBox.style.background = '#d4edda';
+            } else {
+                resBox.innerHTML = `👍 挑戰完成！你的得分是：${score} 分。綠色標記為正確答案，再接再厲！`;
+                resBox.style.borderColor = '#3a86c8';
+                resBox.style.background = '#e8f4fd';
+            }
+            resBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
